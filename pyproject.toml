@@ -1,0 +1,5 @@
+[project]
+name = "cyberflow-ai-studio"
+version = "0.1.0"
+description = "AI-powered educational content automation system"
+requires-python = ">=3.12"
