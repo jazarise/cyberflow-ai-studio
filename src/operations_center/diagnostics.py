@@ -1,0 +1,2 @@
+class DiagnosticsEngine:
+    pass

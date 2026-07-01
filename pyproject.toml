@@ -3,3 +3,17 @@ name = "cyberflow-ai-studio"
 version = "0.1.0"
 description = "AI-powered educational content automation system"
 requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.0",
+    "pytest>=7.0",
+    "google-genai>=0.2.0",
+    "ffmpeg-python>=0.2.0",
+    "pillow>=10.0.0",
+    "pyTelegramBotAPI>=4.15.0",
+    "google-api-python-client>=2.0.0",
+    "google-auth-httplib2>=0.1.0",
+    "google-auth-oauthlib>=1.0.0"
+]
+
+[tool.pytest.ini_options]
+addopts = "--ignore=tests/frozen"

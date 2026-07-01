@@ -1,0 +1,14 @@
+Metadata-Version: 2.4
+Name: cyberflow-ai-studio
+Version: 0.1.0
+Summary: AI-powered educational content automation system
+Requires-Python: >=3.12
+Requires-Dist: pydantic>=2.0
+Requires-Dist: pytest>=7.0
+Requires-Dist: google-genai>=0.2.0
+Requires-Dist: ffmpeg-python>=0.2.0
+Requires-Dist: pillow>=10.0.0
+Requires-Dist: pyTelegramBotAPI>=4.15.0
+Requires-Dist: google-api-python-client>=2.0.0
+Requires-Dist: google-auth-httplib2>=0.1.0
+Requires-Dist: google-auth-oauthlib>=1.0.0

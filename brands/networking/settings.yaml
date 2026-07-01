@@ -1,0 +1,12 @@
+brand_name: "Network Flow"
+visual_identity:
+  colors:
+    background: "#0F172A" # Dark blue override
+    primary_accent: "#38BDF8"
+  logo_path: "assets/logo.png"
+curriculum:
+  curriculum_path: "data/curricula/networking.yaml"
+schedule:
+  - "Monday"
+  - "Wednesday"
+  - "Friday"

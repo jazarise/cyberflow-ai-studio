@@ -4,21 +4,30 @@
   "lessons": [
     {
       "id": 1,
+      "series": "Networking Fundamentals",
       "title": "What is Networking?",
+      "category": "Theory",
       "difficulty": "Beginner",
-      "published": false
+      "estimated_duration_seconds": 300,
+      "objective": "Understand the basic concepts of computer networking and why it is important."
     },
     {
       "id": 2,
+      "series": "Networking Fundamentals",
       "title": "LAN",
+      "category": "Theory",
       "difficulty": "Beginner",
-      "published": false
+      "estimated_duration_seconds": 400,
+      "objective": "Learn what a Local Area Network is and how devices connect locally."
     },
     {
       "id": 3,
+      "series": "Networking Fundamentals",
       "title": "WAN",
+      "category": "Theory",
       "difficulty": "Beginner",
-      "published": false
+      "estimated_duration_seconds": 450,
+      "objective": "Understand Wide Area Networks and how the Internet connects multiple LANs."
     }
   ]
 }

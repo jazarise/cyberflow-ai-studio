@@ -1,0 +1,9 @@
+plugin_id: "dummy_publisher"
+name: "Dummy Publisher Plugin"
+version: "1.0.0"
+author: "CyberFlow"
+capabilities: 
+  - "publisher"
+platform_name: "dummy"
+entry_point: "plugin.py"
+class_name: "DummyPublisher"

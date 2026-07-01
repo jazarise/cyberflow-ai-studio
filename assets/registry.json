@@ -1,0 +1,20 @@
+{
+  "assets": [
+    {
+      "id": "branding_logo_primary",
+      "name": "Primary Channel Logo",
+      "path": "branding/logo.png",
+      "category": "branding",
+      "type": "image",
+      "tags": ["logo", "primary", "transparent"]
+    },
+    {
+      "id": "net_router_generic",
+      "name": "Generic Router Icon",
+      "path": "networking/routers/generic.png",
+      "category": "networking",
+      "type": "image",
+      "tags": ["router", "hardware", "icon", "networking"]
+    }
+  ]
+}

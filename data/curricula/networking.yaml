@@ -1,0 +1,31 @@
+- lesson_id: net_01
+  title: What is an IP Address?
+  domain: networking
+  difficulty: 1
+  prerequisites: []
+  tags: ["networking", "ip", "basics"]
+
+- lesson_id: net_02
+  title: TCP vs UDP Explained
+  domain: networking
+  difficulty: 2
+  prerequisites: 
+    - net_01
+  tags: ["networking", "tcp", "udp"]
+
+- lesson_id: net_03
+  title: The OSI Model
+  domain: networking
+  difficulty: 2
+  prerequisites:
+    - net_01
+  tags: ["networking", "osi"]
+
+- lesson_id: net_04
+  title: The TCP 3-Way Handshake
+  domain: networking
+  difficulty: 3
+  prerequisites:
+    - net_02
+    - net_03
+  tags: ["networking", "tcp", "handshake"]

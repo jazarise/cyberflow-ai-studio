@@ -1,0 +1,22 @@
+brand_name: "CyberFlow Base"
+visual_identity:
+  fonts:
+    primary: "Inter"
+    secondary: "Roboto"
+  colors:
+    background: "#000000"
+    text: "#FFFFFF"
+publishing:
+  enabled_platforms:
+    - "youtube"
+    - "instagram"
+  credentials_ref: "default_creds"
+curriculum:
+  curriculum_path: "data/curricula/default.yaml"
+  knowledge_base_path: "knowledge_base/default"
+schedule:
+  - "Monday"
+  - "Tuesday"
+  - "Wednesday"
+  - "Thursday"
+  - "Friday"

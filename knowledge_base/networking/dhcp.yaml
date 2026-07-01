@@ -1,0 +1,13 @@
+id: net_dhcp_01
+topic: DHCP (Dynamic Host Configuration Protocol)
+tags: ["networking", "ip", "dhcp"]
+version: 1
+definition: "A network management protocol used on IP networks whereby a DHCP server dynamically assigns an IP address."
+key_terms:
+  - DORA (Discover, Offer, Request, Acknowledge)
+  - Lease Time
+  - Scope
+misconceptions:
+  - "Myth: DHCP is only for IP addresses. Reality: It also provides Subnet Mask, Default Gateway, and DNS servers."
+suggested_visuals:
+  - "Show a 4-step packet animation for DORA between a laptop and a server."

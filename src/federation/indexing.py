@@ -1,0 +1,2 @@
+class FederatedIndexer:
+    pass

@@ -1,0 +1,29 @@
+{
+  "asset_id": "4cd5a69a-cdd1-47fc-9941-9b046e74ae07",
+  "asset_type": "image",
+  "filename": "logo.png",
+  "tags": [
+    "brand",
+    "transparent",
+    "official"
+  ],
+  "versions": [
+    {
+      "version": 1,
+      "uploader": "admin",
+      "timestamp": "2026-07-01 09:06:48.655605",
+      "checksum": "d6c3b4cd1eb8369a4a683eaa567f856b",
+      "change_reason": "Initial upload",
+      "metadata": {
+        "file_size_bytes": 15,
+        "mime_type": "image/png",
+        "extension": ".png",
+        "width": 1920,
+        "height": 1080,
+        "duration_seconds": null,
+        "custom": {}
+      }
+    }
+  ],
+  "active_version": 1
+}

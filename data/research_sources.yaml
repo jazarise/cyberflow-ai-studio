@@ -1,0 +1,13 @@
+sources:
+  - name: "IETF RFCs"
+    url: "https://www.rfc-editor.org/rfc.xml"
+    type: "rss"
+    domain: "networking"
+  - name: "Cloudflare Blog"
+    url: "https://blog.cloudflare.com/rss/"
+    type: "rss"
+    domain: "networking"
+  - name: "CISA Cybersecurity Advisories"
+    url: "https://www.cisa.gov/cybersecurity-advisories/all.xml"
+    type: "rss"
+    domain: "cybersecurity"

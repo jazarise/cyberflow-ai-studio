@@ -1,0 +1,8 @@
+{
+  "name": "fade_in",
+  "duration_ms": 1000,
+  "easing_type": "ease_in",
+  "target_properties": ["opacity"],
+  "start_values": {"opacity": 0.0},
+  "end_values": {"opacity": 1.0}
+}

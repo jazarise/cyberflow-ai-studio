@@ -1,0 +1,46 @@
+{
+  "asset_id": "da7bcd01-fd7b-4eb0-83e3-82ea3d9d33ef",
+  "asset_type": "image",
+  "filename": "network_bg.png",
+  "tags": [
+    "diagram",
+    "networking",
+    "router",
+    "blue"
+  ],
+  "versions": [
+    {
+      "version": 1,
+      "uploader": "admin",
+      "timestamp": "2026-07-01 09:06:48.623115",
+      "checksum": "85f76082cb70c7204202846e101b908e",
+      "change_reason": "Initial commit",
+      "metadata": {
+        "file_size_bytes": 16,
+        "mime_type": "image/png",
+        "extension": ".png",
+        "width": 1920,
+        "height": 1080,
+        "duration_seconds": null,
+        "custom": {}
+      }
+    },
+    {
+      "version": 2,
+      "uploader": "designer",
+      "timestamp": "2026-07-01 09:06:48.650199",
+      "checksum": "d6c3b4cd1eb8369a4a683eaa567f856b",
+      "change_reason": "Updated graphic",
+      "metadata": {
+        "file_size_bytes": 15,
+        "mime_type": "image/png",
+        "extension": ".png",
+        "width": 1920,
+        "height": 1080,
+        "duration_seconds": null,
+        "custom": {}
+      }
+    }
+  ],
+  "active_version": 2
+}

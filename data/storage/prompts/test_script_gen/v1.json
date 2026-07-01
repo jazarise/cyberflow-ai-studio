@@ -1,0 +1,14 @@
+{
+  "prompt_id": "test_script_gen",
+  "version": 1,
+  "content": "Write a script about {{topic}} for a {{audience}} audience.",
+  "owner": "admin",
+  "creation_date": "2026-07-01 09:04:12.754458",
+  "status": "Production",
+  "models": [
+    "openai"
+  ],
+  "category": "script_generation",
+  "tags": [],
+  "change_summary": "Initial prompt"
+}

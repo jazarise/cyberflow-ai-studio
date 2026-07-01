@@ -1,1 +1,9 @@
-# Dependencies will be added here
+pydantic>=2.0
+pydantic-settings>=2.0.0
+pytest>=7.0
+google-genai>=0.2.0
+ffmpeg-python>=0.2.0
+pillow>=10.0.0
+pydub>=0.25.1
+fastapi>=0.100.0
+uvicorn[standard]>=0.23.0

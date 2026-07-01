@@ -1,0 +1,133 @@
+from enum import Enum
+from pydantic import BaseModel, Field
+from typing import Optional, Dict, Any
+from datetime import datetime
+
+class JobType(str, Enum):
+    CONTENT = "content"
+    RESEARCH = "research"
+
+class WorkflowState(str, Enum):
+    PENDING = "Pending"
+    LESSON_SELECTED = "Lesson Selected"
+    GENERATING_CONTENT = "Generating Content"
+    CONTENT_GENERATED = "Content Generated"
+    QUALITY_ASSURANCE = "Quality Assurance"
+    LOCALIZATION = "Localization"
+    VISUAL_PLANNING = "Visual Planning"
+    RENDERING = "Rendering"
+    RENDERED = "Rendered"
+    VOICE_GENERATING = "Voice Generating"
+    VOICE_READY = "Voice Ready"
+    THUMBNAILS_GENERATING = "Thumbnails Generating"
+    THUMBNAILS_READY = "Thumbnails Ready"
+    SUBTITLES = "Subtitles"
+    WAITING_REVIEW = "Waiting Review"
+    APPROVED = "Approved"
+    REJECTED = "Rejected"
+    EXPERIMENT_PLANNING = "Experiment Planning"
+    VARIANTS_GENERATING = "Variants Generating"
+    EXPERIMENT_SCHEDULING = "Experiment Scheduling"
+    EXPERIMENT_RUNNING = "Experiment Running"
+    EXPERIMENT_ANALYZING = "Experiment Analyzing"
+    PUBLISHING = "Publishing"
+    PUBLISHED = "Published"
+    ANALYTICS = "Analytics"
+    LEARNING = "Learning"
+    FAILED = "Failed"
+    COMPLETED = "Completed"
+    
+    # Research States
+    RESEARCHING = "Researching"
+    ANALYZING_TRENDS = "Analyzing Trends"
+    CLUSTERING_TOPICS = "Clustering Topics"
+    SCORING_OPPORTUNITIES = "Scoring Opportunities"
+    EDITORIAL_REVIEW = "Editorial Review"
+    RESEARCH_COMPLETED = "Research Completed"
+
+class EventType(str, Enum):
+    MANUAL_GENERATE_REQUESTED = "MANUAL_GENERATE_REQUESTED"
+    MANUAL_PUBLISH_REQUESTED = "MANUAL_PUBLISH_REQUESTED"
+    MANUAL_RETRY_REQUESTED = "MANUAL_RETRY_REQUESTED"
+    MANUAL_SKIP_REQUESTED = "MANUAL_SKIP_REQUESTED"
+    MANUAL_REGENERATE_REQUESTED = "MANUAL_REGENERATE_REQUESTED"
+    AUTO_REGENERATE_REQUESTED = "AUTO_REGENERATE_REQUESTED"
+    
+    JOB_CREATED = "JOB_CREATED"
+    LESSON_SELECTED = "LESSON_SELECTED"
+    SCRIPT_GENERATED = "SCRIPT_GENERATED"
+    QA_COMPLETED = "QA_COMPLETED"
+    LOCALIZATION_STARTED = "LOCALIZATION_STARTED"
+    LANGUAGE_READY = "LANGUAGE_READY"
+    ALL_LANGUAGES_READY = "ALL_LANGUAGES_READY"
+    LOCALIZATION_FAILED = "LOCALIZATION_FAILED"
+    LANGUAGE_FAILED = "LANGUAGE_FAILED"
+    VISUAL_PLAN_READY = "VISUAL_PLAN_READY"
+    VIDEO_RENDER_STARTED = "VIDEO_RENDER_STARTED"
+    VIDEO_RENDERED = "VIDEO_RENDERED"
+    VOICE_GENERATION_STARTED = "VOICE_GENERATION_STARTED"
+    VOICE_READY = "VOICE_READY"
+    VOICE_GENERATION_FAILED = "VOICE_GENERATION_FAILED"
+    THUMBNAIL_GENERATION_STARTED = "THUMBNAIL_GENERATION_STARTED"
+    THUMBNAILS_READY = "THUMBNAILS_READY"
+    THUMBNAIL_GENERATION_FAILED = "THUMBNAIL_GENERATION_FAILED"
+    SUBTITLES_READY = "SUBTITLES_READY"
+    TELEGRAM_REVIEW_SENT = "TELEGRAM_REVIEW_SENT"
+    REVIEW_APPROVED = "REVIEW_APPROVED"
+    REVIEW_REJECTED = "REVIEW_REJECTED"
+    
+    # A/B Testing
+    EXPERIMENT_CREATED = "EXPERIMENT_CREATED"
+    VARIANTS_READY = "VARIANTS_READY"
+    EXPERIMENT_STARTED = "EXPERIMENT_STARTED"
+    EXPERIMENT_COMPLETED = "EXPERIMENT_COMPLETED"
+    WINNER_SELECTED = "WINNER_SELECTED"
+    EXPERIMENT_FAILED = "EXPERIMENT_FAILED"
+    
+    PUBLISH_STARTED = "PUBLISH_STARTED"
+    YOUTUBE_UPLOAD_STARTED = "YOUTUBE_UPLOAD_STARTED"
+    YOUTUBE_UPLOAD_COMPLETED = "YOUTUBE_UPLOAD_COMPLETED"
+    INSTAGRAM_UPLOAD_COMPLETED = "INSTAGRAM_UPLOAD_COMPLETED"
+    ANALYTICS_COMPLETE = "ANALYTICS_COMPLETE"
+    LEARNING_COMPLETE = "LEARNING_COMPLETE"
+    WORKFLOW_COMPLETED = "WORKFLOW_COMPLETED"
+    
+    CONTENT_GENERATED = "CONTENT_GENERATED"  # Legacy compatibility
+    PUBLISH_SUCCEEDED = "PUBLISH_SUCCEEDED"  # Legacy compatibility
+    PUBLISH_FAILED = "PUBLISH_FAILED"
+    JOB_FAILED = "JOB_FAILED"
+    
+    ANALYTICS_COLLECTION_STARTED = "ANALYTICS_COLLECTION_STARTED"
+    LEARNING_STARTED = "LEARNING_STARTED"
+    ANALYTICS_FAILED = "ANALYTICS_FAILED"
+    LEARNING_FAILED = "LEARNING_FAILED"
+    
+    # Research Events
+    RESEARCH_STARTED = "RESEARCH_STARTED"
+    SOURCES_COLLECTED = "SOURCES_COLLECTED"
+    ANALYSIS_COMPLETE = "ANALYSIS_COMPLETE"
+    TOPICS_CLUSTERED = "TOPICS_CLUSTERED"
+    RESEARCH_REPORT_READY = "RESEARCH_REPORT_READY"
+    EDITORIAL_REVIEW_REQUIRED = "EDITORIAL_REVIEW_REQUIRED"
+    TOPIC_APPROVED = "TOPIC_APPROVED"
+    RESEARCH_FAILED = "RESEARCH_FAILED"
+    SOURCE_FAILED = "SOURCE_FAILED"
+
+class Event(BaseModel):
+    event_type: EventType
+    job_id: Optional[str] = None
+    lesson_id: Optional[str] = None
+    payload: Dict[str, Any] = Field(default_factory=dict)
+    timestamp: datetime = Field(default_factory=datetime.utcnow)
+
+class Job(BaseModel):
+    job_id: str
+    job_type: JobType = JobType.CONTENT
+    lesson_id: str
+    parent_job_id: Optional[str] = None
+    language: str = "en-US"
+    state: WorkflowState = WorkflowState.PENDING
+    retry_count: int = 0
+    created_at: datetime = Field(default_factory=datetime.utcnow)
+    updated_at: datetime = Field(default_factory=datetime.utcnow)
+    data: Dict[str, Any] = Field(default_factory=dict)

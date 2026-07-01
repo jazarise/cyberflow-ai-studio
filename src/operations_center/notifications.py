@@ -1,0 +1,2 @@
+class AOCNotifications:
+    pass

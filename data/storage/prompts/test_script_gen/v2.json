@@ -1,0 +1,14 @@
+{
+  "prompt_id": "test_script_gen",
+  "version": 2,
+  "content": "Write a highly technical script about {{topic}} for a {{audience}} audience.",
+  "owner": "admin",
+  "creation_date": "2026-07-01 09:04:12.789839",
+  "status": "Production",
+  "models": [
+    "openai"
+  ],
+  "category": "script_generation",
+  "tags": [],
+  "change_summary": "Make it technical"
+}
