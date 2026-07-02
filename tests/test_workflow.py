@@ -63,3 +63,22 @@ def test_dispatcher(temp_db):
     assert len(jobs) == 1
     assert jobs[0].lesson_id == "L100"
     assert jobs[0].state == WorkflowState.GENERATING_CONTENT
+
+def test_job_repository_edge_cases(temp_db):
+    repo = JobRepository(db_path=temp_db)
+    # Test getting non-existent job
+    assert repo.get_job("fake-id") is None
+    
+    # Test updating state of non-existent job (should fail silently or just do nothing)
+    repo.update_job_state("fake-id", WorkflowState.COMPLETED)
+        
+    # Test JSON data preservation
+    job = Job(job_id="json-test", lesson_id="L2", state=WorkflowState.PENDING, data={"key": "value"})
+    repo.create_job(job)
+    
+    repo.update_job_data("json-test", {"key": "new_value", "extra": 123})
+    
+    fetched = repo.get_job("json-test")
+    assert fetched.data["key"] == "new_value"
+    assert fetched.data["extra"] == 123
+

@@ -1,6 +1,7 @@
 import logging
 import uuid
 import threading
+from concurrent.futures import ThreadPoolExecutor
 from typing import Callable
 from .models import Event, EventType, WorkflowState, Job
 from .events import event_bus
@@ -13,6 +14,7 @@ logger = logging.getLogger(__name__)
 class Dispatcher:
     def __init__(self, job_repo: JobRepository):
         self.repo = job_repo
+        self.executor = ThreadPoolExecutor(max_workers=10, thread_name_prefix="DispatcherWorker")
         self._register_handlers()
 
     def _register_handlers(self):
@@ -86,10 +88,8 @@ class Dispatcher:
                 logger.error(f"Worker {worker_func.__name__} failed for job {job_id}: {e}", exc_info=True)
                 event_bus.emit(Event(event_type=EventType.JOB_FAILED, job_id=job_id, payload={"error": str(e)}))
                 
-        # Run the worker in a separate thread to unblock the EventBus
-        thread = threading.Thread(target=wrapper)
-        thread.daemon = True
-        thread.start()
+        # Run the worker in the thread pool to unblock the EventBus and limit concurrency
+        self.executor.submit(wrapper)
 
     def handle_manual_generate(self, event: Event):
         job_id = str(uuid.uuid4())

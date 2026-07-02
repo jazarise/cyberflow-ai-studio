@@ -5,3 +5,8 @@ __pycache__/
 logs/
 output/
 .vscode/
+data/
+*.db
+workflow.db
+cyberflow.db
+.pytest_cache/

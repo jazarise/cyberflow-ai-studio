@@ -5,7 +5,7 @@ class StateTransitionError(Exception):
 
 class StateMachine:
     VALID_TRANSITIONS = {
-        WorkflowState.PENDING: [WorkflowState.LESSON_SELECTED, WorkflowState.FAILED],
+        WorkflowState.PENDING: [WorkflowState.LESSON_SELECTED, WorkflowState.RESEARCHING, WorkflowState.FAILED],
         WorkflowState.LESSON_SELECTED: [WorkflowState.GENERATING_CONTENT, WorkflowState.FAILED],
         WorkflowState.GENERATING_CONTENT: [WorkflowState.CONTENT_GENERATED, WorkflowState.FAILED],
         WorkflowState.CONTENT_GENERATED: [WorkflowState.QUALITY_ASSURANCE, WorkflowState.FAILED],

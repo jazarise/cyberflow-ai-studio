@@ -3,13 +3,13 @@
 ## Overview
 CyberFlow AI Studio is an automated video production and content generation platform. The architecture is designed to be highly modular, scalable, and resilient, built to handle end-to-end media generation workflows.
 
-## Core Components
+## Core Components (MVP)
 - **FastAPI Backend**: The core orchestration API that manages workflows, state, and tasks.
 - **Next.js Frontend**: The user interface for interacting with the studio, dashboards, and manual review stages.
-- **PostgreSQL**: The primary relational database for persistent storage of users, projects, and metadata.
-- **Redis**: In-memory data structure store used as a task broker and caching layer.
-- **MinIO (S3 Compatible)**: Object storage for large media files, assets, generated videos, and scripts.
-- **Nginx**: Reverse proxy to route traffic between frontend, backend, and storage services.
+- **SQLite**: The primary relational database for persistent storage of users, projects, and metadata (optimized for MVP simplicity without the overhead of PostgreSQL).
+- **EventBus**: An in-memory thread pool executor used as a task broker (replaces Redis for MVP).
+- **Local Storage**: Object storage for large media files, assets, generated videos, and scripts stored in the `data/` directory (replaces MinIO for MVP).
+- **Nginx**: Reverse proxy to route traffic between frontend and backend in production configurations.
 
 ## System Workflow
 1. **Research**: Gathers initial data and trends based on user prompts.

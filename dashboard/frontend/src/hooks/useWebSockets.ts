@@ -10,6 +10,7 @@ export function useWebSockets(url: string) {
   const [isConnected, setIsConnected] = useState(false);
 
   useEffect(() => {
+    if (!url) return;
     const ws = new WebSocket(url);
 
     ws.onopen = () => setIsConnected(true);

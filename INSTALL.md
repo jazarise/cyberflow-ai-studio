@@ -37,7 +37,7 @@ This guide covers setting up CyberFlow AI Studio for local development.
    ```
 
 5. **Start Infrastructure Services:**
-   We recommend using Docker Compose for the backing services (PostgreSQL, Redis, MinIO).
+   We recommend using Docker Compose to start the entire stack (Nginx, API Backend, Next.js Frontend).
    ```bash
    docker compose up -d
    ```
